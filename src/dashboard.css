@@ -1,0 +1,52 @@
+.reports h1 { margin: 0 }
+.report-controls, .report-caption, .theory-head, .scenario, .choices, .stepper {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; justify-content: space-between
+}
+.report-controls { background: white; border: 1px solid var(--line); padding: .875rem 1.25rem; border-radius: 14px }
+.report-controls.demo-mode { background: #fff8e7; border-color: #efd79d }
+.report-controls label, .report-controls button { display: flex; align-items: center; gap: .875rem; min-height: 46px; font-weight: 600 }
+.reports input, .reports select { display: block; background: white; color: #14233e; border: 1px solid #acbbd1;
+  min-height: 46px; padding: .5rem .75rem; border-radius: 8px; font-weight: 500; max-width: 100% }
+.report-controls [role=switch] span { background: #67758a; padding: 4px; border-radius: 24px; width: 48px }
+.report-controls [role=switch] span::after { display: block; content: ''; background: white; border-radius: 50%; width: 20px; height: 20px }
+.report-controls [aria-checked=true] span { background: var(--blue) }
+.report-controls [aria-checked=true] span::after { margin-left: auto }
+.report-caption { padding: 1rem 0 }
+.report-caption p { font-weight: 600 }
+.metrics, .rates, .report-charts, .wait-compare { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 1rem }
+.metrics article { padding: 1.375rem }
+.metrics strong { display: block; color: #1549b8; margin-top: .5rem; font-size: clamp(1.5rem,2.5vw,2rem); letter-spacing: -.035em }
+.metric-note, .assumptions { font-size: .925rem; line-height: 1.6 }
+.metric-note { margin: .875rem 0 1.5rem }
+.report-charts { grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); margin-bottom: 1.25rem }
+.report-charts h2, .theory-head h2 { margin-bottom: .25rem }
+.report-charts article { min-width: 0 }
+.report-charts .recharts-wrapper { font-size: .875rem }
+.choices label { font-weight: 600; min-width: 0; font-size: .9rem }
+.choices select { margin-top: .375rem; font-size: 1rem }
+.rates { margin: 1rem 0; padding: 1.25rem 0; border-block: 1px solid var(--line) }
+.wait-compare { grid-template-columns: 1fr 1fr; margin-bottom: 1.5rem }
+.theory strong { display: block; font-size: 1.5rem; letter-spacing: -.025em }
+.scenario, .model-empty { background: #eaf1ff; padding: 1.25rem; border-radius: 12px; margin-block: 1rem }
+.scenario label { font-weight: 600; max-width: 18rem }
+.stepper { justify-content: flex-start; font-size: 1.25rem; font-weight: 600 }
+.stepper button { width: 46px; height: 46px }
+.scenario > div:last-child { min-width: 30% }
+.theory .unstable { color: #992e14; font-size: 1.125rem; max-width: 18rem }
+@media(max-width: 940px) {
+  .metrics, .rates { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .report-charts { grid-template-columns: 100% }
+}
+@media(max-width: 560px) {
+  .metrics { gap: .625rem }
+  .metrics article, .report-charts article { padding: .875rem }
+  .metrics p { font-size: .875rem; min-height: 2.75rem }
+  .metrics strong { font-size: 1.25rem }
+  .report-controls, .report-caption { gap: .5rem }
+  .report-caption p { font-size: .875rem }
+  .choices { display: grid; grid-template-columns: 100%; width: 100% }
+  .choices select { width: 100% }
+  .theory-head, .wait-compare { display: grid; grid-template-columns: 100% }
+  .rates dd { font-size: 1.125rem }
+  .scenario { align-items: start; flex-direction: column }
+}

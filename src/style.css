@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+:root {
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #14233e;
+  background: #f6f8fc;
+  --blue: #2159db;
+  --line: #dfe5ef;
+  --muted: #51617a;
+}
+.wrap { width: min(1120px, 92%); margin: auto }
+header { background: white; border-bottom: 1px solid var(--line) }
+.top, nav, header a, .action, .status, dt, .notice {
+  display: flex; align-items: center; gap: .5rem;
+}
+.top { justify-content: space-between; flex-wrap: wrap; padding-top: .75rem }
+.brand { font-size: 1rem; letter-spacing: -.035em; font-weight: 700; gap: .65rem }
+.org-mark { display: flex; min-width: 0; align-items: center; gap: .65rem; line-height: 1.25 }
+.org-copy { min-width: 0; overflow-wrap: anywhere }
+.org-copy strong, .org-copy small { display: block }
+.org-copy small { font-size: .825rem; font-weight: 500; margin-top: .25rem; color: var(--muted);
+  letter-spacing: normal; white-space: pre-line }
+.org-symbol, .symbol { display: grid; place-items: center; border-radius: 12px }
+.org-symbol, .org-mark img { flex: none; width: 42px; height: 42px }
+.org-mark img { object-fit: contain }
+.org-symbol { color: white; background: var(--blue) }
+.org-symbol svg { transform: rotate(-16deg) }
+.top .brand { min-width: 0; max-width: 100%; padding: .45rem 0 }
+@media (min-width: 960px) { .top .brand { max-width: calc(100% - 460px) } }
+nav { order: 3; width: 100%; justify-content: space-between; gap: 0 }
+nav a { font-size: .875rem; font-weight: 600; color: var(--muted); min-height: 44px }
+nav a { border-bottom: 3px solid transparent; padding: 0 .25rem }
+@media (max-width: 959px) {
+  nav a { flex: 1; justify-content: center; min-height: 48px }
+  .top { justify-content: center }
+}
+header a:hover, header [aria-current] { color: var(--blue); border-color: var(--blue) }
+:focus-visible { outline: 3px solid #1344b6; outline-offset: 3px }
+main:focus { outline: none }
+main { padding: 1.5rem 0 3rem }
+.hero { padding: 1.5rem; background: #e7efff; border-radius: 18px }
+.demo { display: inline-block; background: #d6e4ff; color: #244ea5; font-size: .8125rem;
+  font-weight: 600; padding: .25rem .75rem; border-radius: 100px }
+h1, h2, h3, .number { font-weight: 700; line-height: 1.2; letter-spacing: -.035em }
+h1 { font-size: clamp(2rem, 4vw, 3rem); margin: .75rem 0 .5rem }
+p, dt { color: var(--muted) }
+h2, h3 { font-size: 1.375rem }
+.section-title { margin: 2rem 0 1rem }
+article { background: white; border: 1px solid var(--line); padding: 1.25rem;
+  border-radius: 16px; box-shadow: 0 3px 6px #20335805, 0 1px 2px #20335805 }
+article h2 { margin-bottom: 1rem }
+.symbol { width: 52px; height: 52px }
+.fees { background: #e6eeff; color: var(--blue) }
+.certificate { background: #f0eaff; color: #7140d8 }
+.chat { background: #ddf6f5; color: #007c7d }
+.status { border-radius: 2rem; padding: .3rem .75rem; font-weight: 600; font-size: .8125rem;
+  background: #e5f8ef; color: #087349; gap: .4rem }
+.status::before { content: ''; width: 7px; height: 7px; background: #10a16b; border-radius: 50% }
+h3 { margin-top: 1rem; font-size: 1.5rem }
+.stats { display: grid; grid-template-columns: 42% auto; margin: 1.25rem 0 1.5rem; text-align: left }
+.stats div + div { border-left: 1px solid var(--line); padding-left: 1.5rem }
+dt { font-size: .9rem; gap: .375rem }
+dd { margin-top: .25rem; font-size: 1.375rem; font-weight: 650; letter-spacing: -.025em }
+small { font-size: 1rem; font-weight: 500 }
+.action { background: var(--blue); color: white; font-weight: 600; width: 100%;
+  justify-content: center; min-height: 50px; border-radius: 10px; gap: .75rem }
+button:not(:disabled) { cursor: pointer }
+.action:not(:disabled):hover { background: #1749bd }
+.status { display: inline-flex; vertical-align: middle }
+.closed { background: #f0f1f5; color: #48556c }
+.closed::before { background: currentColor }
+.no-counter { font-size: .95rem; font-weight: 600 }
+.ticket-state { color: var(--muted); font-weight: 600 }
+.queue-progress { text-align: left; font-size: .95rem }
+.queue-progress progress { width: 100%; height: .75rem; border: 0; border-radius: 1rem;
+  overflow: hidden; background: #e1e9f8; accent-color: var(--blue) }
+.queue-progress progress::-webkit-progress-bar { background: #e1e9f8 }
+.queue-progress progress::-webkit-progress-value { background: var(--blue); border-radius: 1rem }
+.queue-progress p, .personal-call.next-up { background: #e6f7f1; color: #075b45 }
+.queue-progress p { margin-top: .75rem; border-radius: .625rem; padding: .75rem; font-weight: 600 }
+.ticket .stats { border-block: 1px dashed #c4cfe0; padding: 1.25rem 0; margin-bottom: 1rem }
+.ticket .number { font-size: clamp(3rem, 17vw, 5rem); overflow-wrap: anywhere }
+.ticket.called { background: #164cc9; color: white }
+.called .number, .called .ticket-state, .called .direction { color: white }
+.direction { font-size: 2rem; font-weight: 700; line-height: 1.2; margin-block: 1rem }
+.link, .leave { display: grid; place-items: center; color: var(--blue); min-height: 46px; font-weight: 600 }
+.leave { color: #aa2338; width: 100%; border: 1px solid #e7c4cc; border-radius: 10px }
+.leave:hover, .problem { background: #fff1f3 }
+.problem { padding: 1rem; margin: 1rem auto; border-radius: 8px; color: #93233c; text-align: center }
+.problem button { text-decoration: underline; min-height: 44px }
+.link:hover { text-decoration: underline }
+button:disabled { background: #536887; cursor: not-allowed }
+.notice { margin: 2rem auto; justify-content: center; font-size: .9375rem }
+.notice svg { flex-shrink: 0 }
+.personal-call { background: #ffda80; color: #14233e; font-size: 1.25rem; font-weight: 700;
+  padding: .875rem; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+  gap: .75rem; margin-bottom: .75rem; overflow-wrap: anywhere }
+.display-alerts:not(:empty) { position: sticky; top: 0; z-index: 4; background: white }
+.display-alerts .personal-call { margin: 0; border-radius: 0 }
+.number { display: block; font-size: clamp(4rem, 10vw, 6rem); color: var(--blue); margin: 1rem auto }
+.login { margin-top: 3vh; padding: clamp(1.25rem, 4vw, 2rem) }
+.login h1 { font-size: 2rem; margin-top: 1.25rem }
+.login label { font-weight: 600 }
+.login input { display: block; width: 100%; padding: .75rem; margin-top: .5rem;
+  border: 1px solid #a8b6cb; border-radius: 8px; font-weight: 400 }
+.desk-heading, .missed { display: flex; gap: 1rem; align-items: center; justify-content: space-between; flex-wrap: wrap }
+.desk-heading { margin-bottom: 1.5rem }
+.desk-summary { display: grid; grid-template-columns: repeat(3, 1fr); margin-bottom: 1.25rem;
+  padding: 1rem 0; border-radius: 16px; background: #e7efff }
+.desk-summary div { text-align: center; padding: 0 .25rem }
+.desk-summary div + div { border-left: 1px solid #bfcef0 }
+.desk-summary dt { justify-content: center; color: #324b78; font-weight: 600 }
+.desk-summary dd { font-size: 1.875rem; line-height: 1.2; font-variant-numeric: tabular-nums }
+@media (max-width: 520px) {
+  .staff-nav a { flex: auto }
+  .staff-nav svg { display: none }
+  .staff-nav .secondary { padding: .5rem; font-size: .8125rem }
+  .desk-summary dt { font-size: .8125rem; min-height: 2.5rem }
+}
+.missed { padding: .75rem 0; border-top: 1px solid var(--line) }
+.secondary { display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  padding: .625rem .875rem; min-height: 46px; font-weight: 600; background: white;
+  color: #1c489e; border: 1px solid #becde4; border-radius: 10px }
+.secondary:hover:not(:disabled) { background: #ecf3ff }
+.secondary:disabled { color: var(--muted); background: #f2f5fa }
+@media (max-width: 520px) {
+  .customer-nav a { flex: auto; flex-direction: column; gap: .25rem; min-height: 62px; text-align: center }
+}
+@media (max-width: 400px) {
+  .brand { font-size: .875rem; gap: .375rem }
+  nav a { font-size: .8125rem; gap: .25rem }
+}
+@media (min-width: 640px) {
+  .hero { background: #e7efff url('./campus.svg') right bottom / 46% auto no-repeat; padding: 2rem }
+  .hero p { max-width: 54% }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  article { padding: 1rem }
+  .stats div + div { padding-left: .625rem }
+  dd { font-size: 1.125rem }
+  dt, small { font-size: .8125rem }
+}
+@media (min-width: 960px) {
+  .top { padding: 0 }
+  nav { width: auto; order: initial; gap: 2rem }
+  nav a { font-size: 1rem; gap: .5rem }
+  nav a { min-height: 80px }
+  .brand { font-size: 1.25rem }
+  main { padding-top: 2.5rem }
+  .hero { padding: 2.5rem 3rem }
+  .hero p { font-size: 1.125rem }
+  article { padding: 1.75rem }
+  .section-title { margin: 2.25rem 0 1.25rem; font-size: 1.5rem }
+  .stats { margin: 1.5rem 0 1.75rem }
+}

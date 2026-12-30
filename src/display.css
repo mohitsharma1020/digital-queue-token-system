@@ -1,0 +1,98 @@
+.display-start { margin-top: 6vh; padding: clamp(1.5rem, 5vw, 4rem) }
+.display-start h1 { font-size: clamp(2rem, 4vw, 2.75rem) }
+.display-start p { max-width: 22rem; margin-inline: auto }
+body:has(.board) header { display: none }
+main.wrap:has(.board) { width: 100%; padding: 0 }
+.board {
+  --edge: #344866;
+  --unit: min(1vw, 1.78vh);
+  min-height: 100dvh; background: #09172e; color: white;
+  display: flex; flex-direction: column; font-variant-numeric: tabular-nums;
+  font-size: calc(1.55 * var(--unit)); line-height: 1.22; overflow-wrap: anywhere
+}
+.board h1, .board h2 { font-size: 1.26em; margin: 0; letter-spacing: -.015em }
+.board p { color: #cbdcf6 }
+.board .problem { color: #93233c; margin: 0; padding: .3em }
+.board-bar { display: flex; align-items: center; padding: .55em 2.4vw; gap: 1em;
+  border-bottom: 1px solid var(--edge) }
+.board-bar .brand { font-size: 1.13em; margin-right: auto; gap: .6em }
+.board-bar .org-symbol, .board-bar img { height: 1.65em; width: 1.65em; border-radius: .4em }
+.board-bar img { background: white; padding: .08em }
+.board-bar .org-copy small { color: #c4d4eb; font-size: .68em; white-space: normal }
+.board-bar time, .board-bar .status { flex-shrink: 0 }
+.display-start .org-mark { flex-direction: column }
+.display-start .org-mark img { width: 64px; height: 64px }
+.board-bar .brand svg { width: 70%; height: 70% }
+.board-bar time { display: flex; align-items: center; gap: 1em; color: #c4d4eb; font-size: .9em }
+.board-bar time strong { color: white; font-size: 1.2em; text-transform: uppercase }
+.board-bar .status { font-size: .84em; padding: .3em .7em; gap: .4em }
+.board-bar .status:not(.closed) { color: #7bf5bf; background: #103e40 }
+.board-content, .board-bottom { display: grid; grid-template-columns: 61% 39% }
+.board-content { flex: 1; min-height: 46vh }
+.now { background: #123565; display: flex; align-items: center; justify-content: center;
+  flex-direction: column; text-align: center; padding: .6em 1em }
+.now > * { max-width: 100% }
+.now h1 { color: #c4deff; text-transform: uppercase; letter-spacing: .1em; font-size: 1.14em }
+.now strong { font-size: 8.2em; letter-spacing: -.05em; line-height: 1.05 }
+.now strong.long-label { font-size: 5em }
+.now.new-call { box-shadow: inset 0 0 0 .24em #ffcc60 }
+.now.new-call strong { color: #ffda80 }
+.now h2 { font-size: 2.7em; color: #ffda80; line-height: 1.08 }
+.now p { font-size: 1.45em; margin-top: .3em }
+.now p.long-service { font-size: 1.2em }
+.now h1 + p { font-size: 2em; font-weight: 600; color: white }
+.recent { display: flex; flex-direction: column; padding: 1em 2.4vw .4em }
+.recent h2 { margin-bottom: .55em }
+.recent ol { display: grid; flex: 1; grid-template-rows: repeat(5,1fr) }
+.recent li { display: flex; justify-content: space-between; align-items: center; gap: .5em;
+  border-top: 1px solid var(--edge) }
+.recent strong { font-size: 1.8em; color: #9fcaff; letter-spacing: -.025em }
+.recent li span { font-size: 1.3em; text-align: right; font-weight: 600 }
+.board-bottom { grid-template-columns: 77% 23%; background: #102442; border-block: 1px solid var(--edge) }
+.queue-status { padding: .65em 2.4vw }
+.queue-status h2 { margin-bottom: .3em }
+.queue-status small { margin-left: .6em; color: #cbdcf6 }
+.queue-status table { width: 100%; text-align: left; table-layout: fixed }
+.queue-status th, .queue-status td { padding: .25em .3em .25em 0 }
+.queue-status th:first-child { width: 30% }
+.queue-status th:last-child { width: 36% }
+.queue-status thead { font-size: .84em; color: #bccfe9 }
+.queue-status tbody tr { border-top: 1px solid var(--edge) }
+.queue-status td.accepting { color: #79efbb }
+.queue-status td:nth-child(3) { font-weight: 700 }
+.queue-status button { text-decoration: underline; min-height: 44px }
+.scan { display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: .4em; border-left: 1px solid var(--edge); padding: .5em 0 }
+.scan svg { width: 8.8em; height: auto; border-radius: .3em }
+.scan h2 { font-size: 1em }
+.board footer { padding: .55em; text-align: center; color: #d8e6fc; font-size: .95em }
+.tv-controls { display: flex; justify-content: center; gap: .5rem; align-items: center;
+  position: fixed; bottom: 1rem; left: 50%; transform: translateX(-50%); z-index: 5;
+  padding: .5rem; background: #040f22; border: 1px solid #627aa0; border-radius: 14px;
+  font-size: 1rem; width: max-content; max-width: 98vw; flex-wrap: wrap; opacity: 0; pointer-events: none }
+.tv-controls.visible, .tv-controls:has(:focus-visible) { opacity: 1; pointer-events: auto }
+.tv-controls button { padding: .5rem .8rem; min-height: 46px; background: #20395f; border-radius: 8px; font-weight: 600 }
+.tv-controls button:hover { background: #31558c }
+@media (max-width: 760px), (orientation: portrait) {
+  .board { font-size: clamp(1rem,3vw,1.65rem) }
+  .board-bar { flex-wrap: wrap; gap: .6em; padding: 1em }
+  .board-bar .brand { font-size: 1em }
+  .board-bar time { width: 100%; justify-content: space-between; font-size: .85em }
+  .board-content, .board-bottom { grid-template-columns: 100%; min-height: auto }
+  .now { padding: 1.5em .5em }
+  .now strong { font-size: 24vw }
+  .now strong.long-label { font-size: 15vw }
+  .now h2 { font-size: 10vw }
+  .now h1 + p { font-size: 1.5em }
+  .recent, .queue-status { padding: 1em }
+  .recent ol { grid-template-rows: auto }
+  .recent li { padding: .4em 0 }
+  .recent strong { font-size: 1.45em }
+  .queue-status table { font-size: .9em }
+  .queue-status th:first-child { width: 31% }
+  .queue-status th:last-child { width: 30% }
+  .queue-status th, .queue-status td { padding-block: .6em }
+  .scan { border: none; padding: 1em }
+  .scan svg { width: 10em }
+  .tv-controls button { padding: .5rem; font-size: .875rem }
+}

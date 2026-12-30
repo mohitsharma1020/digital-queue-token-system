@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 210">
+  <defs>
+    <g id="tree">
+      <path fill="#79a5fa" d="M0 0C-45 0-14-75 0-75S45 0 0 0"/>
+      <path stroke="#255ac7" stroke-width="3" fill="none" d="M0 19v-73m0 34 12-15M0-27l-9-11"/>
+    </g>
+    <g id="wing">
+      <path fill="#b2ccff" d="M0 0h100v100H0z"/>
+      <path fill="#477de7" d="M-5 0h110v7H-5zM0 46h100v5H0z"/>
+      <path stroke="#6293ed" stroke-width="15" stroke-dasharray="13 10" d="M10 26h82M10 71h82"/>
+    </g>
+    <g id="pillar">
+      <path fill="#fff" d="M0 0h15v76H0z"/>
+      <path fill="#b6d2ff" d="M10 0h5v76h-5zM-3 0h21v6H-3zm0 70h21v6H-3z"/>
+    </g>
+  </defs>
+  <circle cx="289" cy="175" r="154" fill="#d5e4ff"/>
+  <path fill="white" d="M32 95q4-14 20-13c5-28 43-29 49 0q21-1 23 13zM358 61q3-12 20-10c6-26 37-26 43 0q17-2 20 10z"/>
+  <path fill="none" stroke="#6087da" stroke-width="2.5" stroke-linecap="round" d="M142 47q8-1 11 6 3-7 10-6m-46 13q6 0 9 5 3-5 9-5m306 21q6 0 9 5 3-5 9-5"/>
+  <use href="#wing" x="127" y="109"/><use href="#wing" x="317" y="109"/>
+  <path fill="#3270ee" d="M269 15q16-9 35 0v22q-19-9-35 0z"/>
+  <path stroke="#204fae" stroke-width="3" d="M269 12v57"/>
+  <path fill="#5b8df0" d="M197 106h144v100H197z"/>
+  <path fill="#2458c7" d="M251 202v-41a18 18 0 0 1 36 0v41z"/>
+  <use href="#pillar" x="201" y="116"/><use href="#pillar" x="229" y="116"/>
+  <use href="#pillar" x="294" y="116"/><use href="#pillar" x="322" y="116"/>
+  <path fill="white" d="M181 104l88-50 88 50v13H181z"/>
+  <path fill="#245cd6" d="M174 102l95-55 95 55-5 7-90-52-90 52zM180 110h178v7H180zM196 192h146v6H196zm-10 8h166v5H186z"/>
+  <circle cx="269" cy="87" r="15" fill="#e5eeff" stroke="#376add" stroke-width="3"/>
+  <path stroke="#2357c7" fill="none" stroke-width="3" stroke-linecap="round" d="M269 78v9l6 4"/>
+  <use href="#tree" x="113" y="186"/><use href="#tree" x="438" y="185"/>
+  <path fill="#97baff" d="M0 210q10-26 43-20 23-42 62-8 39-26 63 28zm363 0q21-49 54-19 20-48 62-20 34-40 56-3v42z"/>
+  <g transform="translate(47 124) rotate(-13)">
+    <path fill="#2159db" d="M9 0h112q9 0 9 9v21a10 10 0 0 0 0 20v21q0 9-9 9H9q-9 0-9-9V50a10 10 0 0 0 0-20V9q0-9 9-9"/>
+    <path stroke="#bfd7ff" stroke-width="3" stroke-dasharray="6 5" d="M94 0v80"/>
+    <path stroke="white" stroke-width="6" stroke-linecap="round" d="M27 28h43M27 42h31M27 56h18"/>
+  </g>
+</svg>

@@ -1,0 +1,7 @@
+[functions.create-staff]
+# The handler checks the token with Auth and checks the database role before use.
+verify_jwt = false
+
+[functions.token-push]
+# GET exposes the public key. POST needs a single-use database job ID.
+verify_jwt = false
